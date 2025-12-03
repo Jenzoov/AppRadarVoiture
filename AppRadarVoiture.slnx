@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AppRadarVoiture/AppRadarVoiture.csproj" />
+  <Project Path="RadarLib/RadarLib.csproj" Id="22063e94-a3de-483c-a949-a6355c0daa9f" />
+</Solution>

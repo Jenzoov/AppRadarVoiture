@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RadarLib;assembly=RadarLib"
+             x:Class="AppRadarVoiture.MainPage"
+             BackgroundColor="#F0F2F5">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="20">
+
+        <Frame Grid.Row="0" CornerRadius="15" HasShadow="True" BorderColor="Transparent" BackgroundColor="White">
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="Nouveau Radar" 
+                       FontSize="22" 
+                       FontAttributes="Bold" 
+                       TextColor="#1E3A8A"/>
+
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                    <Entry x:Name="EntNumero" 
+                           Placeholder="Numéro (ex: AA-123-BB)" 
+                           TextColor="Black"
+                           PlaceholderColor="#94A3B8"
+                           Grid.Column="0"/>
+
+                    <Entry x:Name="EntType" 
+                           Placeholder="Type (1-5)" 
+                           Keyboard="Numeric"
+                           TextColor="Black"
+                           PlaceholderColor="#94A3B8"
+                           WidthRequest="80"
+                           Grid.Column="1"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                    <DatePicker x:Name="PickDate" 
+                                TextColor="Black"
+                                Grid.Column="0"/>
+
+                    <Button x:Name="BtnAction"
+                            Text="Ajouter" 
+                            Clicked="OnAddClicked"
+                            BackgroundColor="#2563EB" 
+                            TextColor="White"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            Grid.Column="1"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <CollectionView Grid.Row="1" x:Name="CollectionImmat">
+            <CollectionView.Header>
+                <Label Text="Historique des passages" 
+                       FontSize="18" 
+                       TextColor="#64748B" 
+                       Margin="0,0,0,10"/>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Modifier" 
+                                           BackgroundColor="#F59E0B" 
+                                           Invoked="OnEditInvoked"
+                                           CommandParameter="{Binding Id}"/>
+
+                                <SwipeItem Text="Supprimer" 
+                                           BackgroundColor="#EF4444" 
+                                           Invoked="OnDeleteInvoked"
+                                           CommandParameter="{Binding Id}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame Margin="0,5" CornerRadius="10" HasShadow="False" BorderColor="#E2E8F0" Padding="15" BackgroundColor="White">
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <BoxView Color="#3B82F6" WidthRequest="4" VerticalOptions="Fill" CornerRadius="2"/>
+
+                                <VerticalStackLayout Grid.Column="1" Margin="15,0,0,0" Spacing="2">
+                                    <Label Text="{Binding Numero}" FontSize="18" FontAttributes="Bold" TextColor="#0F172A"/>
+                                    <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy HH:mm}'}" FontSize="12" TextColor="#64748B"/>
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="2" StrokeShape="RoundRectangle 12" BackgroundColor="#DBEAFE" StrokeThickness="0" Padding="10,2">
+                                    <Label Text="{Binding Type, StringFormat='Type {0}'}" TextColor="#1E40AF" FontSize="11" FontAttributes="Bold"/>
+                                </Border>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
